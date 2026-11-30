@@ -17,7 +17,7 @@ from scipy.optimize import minimize_scalar
 from derive_hu import nz, EPSR, zeta_ellip, E0, geom, BETA, M3D, WS
 
 SURF = os.path.join(WS, 'analysis/n_surface.csv')
-FIG = os.path.join(WS, 'figs/fig_n_structure.png')
+FIG = os.path.join(WS, 'figures/fig_n_structure.png')
 OUTCSV = os.path.join(WS, 'analysis/n_corr_chain_errors.csv')
 
 # ---------------- 数据 ----------------

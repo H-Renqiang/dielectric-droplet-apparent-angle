@@ -13,7 +13,7 @@ import numpy as np
 from scipy.optimize import minimize_scalar
 
 WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-M3D = os.path.join(WS, 'efield_bem', 'efield_bem', 'results', 'hpc')
+M3D = os.path.join(WS, 'extracted/260929/m3_chains')
 CACHE = os.path.join(WS, 'figs/fhat_cache.csv')
 OUTCSV = os.path.join(WS, 'analysis/derive_hu_coeffs.csv')
 

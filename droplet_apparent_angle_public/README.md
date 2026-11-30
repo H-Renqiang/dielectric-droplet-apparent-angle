@@ -1,4 +1,4 @@
-﻿# Apparent contact angle equation for a dielectric droplet on a conductive hydrophilic surface in electric field
+# Apparent contact angle equation for a dielectric droplet on a conductive hydrophilic surface in electric field
 
 Code and data for the manuscript
 
@@ -14,13 +14,15 @@ Code and data for the manuscript
 │   ├── derive_hu.py           # truncated-spheroid free energy, geometry, constants
 │   ├── n_structure_fit.py     # lens depolarization factor N(theta,k)=n_z(k_lens)
 │   ├── l1_chains_paper.py     # L1 equilibrium branches + error vs BEM
-│   ├── plot_revision_figs.py  # Fig. 2, 3, 4, 7
-│   ├── plot_fig5_apparent.py  # Fig. 5
-│   ├── gen_fig6_fixed.py      # Fig. 6
+│   ├── plot_revision_figs.py  # Fig. 2, 3, 4, 8
+│   ├── fig5_new.py            # Fig. 5 (scaling-law collapse, incl. Bo correction)
+│   ├── draw_figB_schematic.py # Fig. 6 (BEM parameterization schematic)
+│   ├── plot_bem_vs_comsol.py  # Fig. 7 (BEM vs COMSOL validation)
+│   ├── draw_fig1.py           # Fig. 1 (system schematic)
 │   ├── n_surface.csv          # BEM electrostatic prefactor f(theta,k)
 │   ├── n_corr_params.csv      # lens-model coefficients
 │   ├── l1_chains.zip          # theory branches + error (unzip: l1_t{theta}_g{g}.csv)
-│   └── apparent_angle.zip     # tangent-angle profiles (unzip: t{theta}_U{U}.csv)
+│   └── apparent_angle.zip     # tangent-angle profiles (unzip: t{theta}_U{U}.csv, incl. g=9.8)
 ├── efield_bem/efield_bem/
 │   ├── src/                   # axisymmetric BEM free-boundary solver
 │   │   ├── bem_axisym.py / freesurf.py / freesurf_checked.py / wedge.py
@@ -30,7 +32,7 @@ Code and data for the manuscript
 │   ├── run_all_angles.py      #   apparent-angle profiles
 │   └── bem_axisym.py / freesurf.py / freesurf_checked.py / wedge.py / n_corr_params.csv
 ├── data/c_theta_final_table.csv   # fitted prefactor c(theta_Y), 30-140 deg
-├── figures/                   # fig1.png ... fig7.png
+├── figures/                   # fig1.png ... fig8.png
 ├── LICENSE                    # MIT (code) + CC-BY-4.0 (data)
 └── README.md
 ```
@@ -48,8 +50,17 @@ N(theta_Y, k) = n_z(k_lens). The benchmark is an independent boundary-element
 (BEM) free-boundary solver.
 
 The apparent contact angle obeys
-  cos(theta_app;U) - cos(theta_app;0) = -c(theta_Y) sin(theta_Y) Gamma l/R0
-with c(theta_Y) ~ (1/2) f_sph^2/(eps_r-1) (1 - cos(theta_Y)).
+
+  cos(theta_app;U,Bo) - cos(theta_app;0,Bo)
+      = -c(theta_Y,Bo) sin(theta_Y) Gamma l/R0
+
+with
+
+  c(theta_Y,Bo) = 9(eps_r-1)/(2(eps_r+2)^2) (1-cos(theta_Y))/sqrt(1+Bo/2).
+
+The gravity correction 1/sqrt(1+Bo/2) (Bo = bond number) is an empirical
+attenuation of the field-induced response relative to the zero-voltage profile
+at the same Bo.
 
 ---
 
@@ -63,7 +74,8 @@ with c(theta_Y) ~ (1/2) f_sph^2/(eps_r-1) (1 - cos(theta_Y)).
 - analysis/l1_chains.zip — theory branches `l1_t{theta}_g{g}.csv`
   (columns `U, k, h_mm, r_c_mm, M3_h, M3_rc, h_err, rc_err`) + l1_summary.csv.
 - analysis/apparent_angle.zip — tangent-angle profiles `t{theta}_U{U}.csv`
-  (columns `ell_over_R0, theta_app_deg`) + summary_t{theta}.csv.
+  (columns `ell_over_R0, theta_app_deg`) + summary_t{theta}.csv, for g=0 and g=9.8
+  (including the U/U*=1.0-2.5 grid used in the figures).
 - data/c_theta_final_table.csv — fitted c(theta_Y) for 30-140 deg.
 
 ---
@@ -73,9 +85,11 @@ with c(theta_Y) ~ (1/2) f_sph^2/(eps_r-1) (1 - cos(theta_Y)).
 Dependencies: Python 3 with numpy, scipy, matplotlib.
 
     cd analysis
-    python plot_revision_figs.py    # Fig. 2, 3, 4, 7 -> ../figures/
-    python plot_fig5_apparent.py    # Fig. 5
-    python gen_fig6_fixed.py        # Fig. 6
+    python plot_revision_figs.py    # Fig. 2, 3, 4, 8 -> ../figures/
+    python fig5_new.py              # Fig. 5
+    python draw_figB_schematic.py   # Fig. 6
+    python plot_bem_vs_comsol.py    # Fig. 7
+    python draw_fig1.py             # Fig. 1
     python l1_chains_paper.py       # regenerate l1_chains/
 
 BEM equilibrium branches (heavy; minutes per branch on one core):

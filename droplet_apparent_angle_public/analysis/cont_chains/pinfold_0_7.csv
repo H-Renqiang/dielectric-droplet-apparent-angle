@@ -1,0 +1,8 @@
+theta,g,Ustar_bem,note
+60,0.0,>5500,lam>0_at_chain_end(umax)
+65,0.0,>5500,lam>0_at_chain_end(umax)
+70,0.0,>5500,lam>0_at_chain_end(umax)
+75,0.0,>5500,lam>0_at_chain_end(umax)
+80,0.0,5477,ok
+85,0.0,5086,ok
+90,0.0,4914,ok
